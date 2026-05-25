@@ -5,16 +5,18 @@
 import requests
 import base64
 import time
+import os
 from cache_manager import get_cache
 
 # ═══════════════════════════════════════════════════════════════
 # API CONFIGURATION
 # ═══════════════════════════════════════════════════════════════
 
+# Do NOT hardcode secrets in source. Load API keys from environment variables.
 API_KEYS = {
-    "virustotal": "5d7845a69b7ecabdc32045616f98f2c43916b5f4fedf12e9495b95ac7128f377",
-    "urlscan": "019dbaec-e05e-72c4-8806-886e252e717c",
-    "google_sb": "YOUR_GOOGLE_KEY_HERE"  # Optional
+    "virustotal": os.getenv("VIRUSTOTAL_API_KEY", "YOUR_VT_KEY_HERE"),
+    "urlscan": os.getenv("URLSCAN_API_KEY", "YOUR_URLSCAN_KEY_HERE"),
+    "google_sb": os.getenv("GOOGLE_SAFE_BROWSING_KEY", "YOUR_GOOGLE_KEY_HERE")
 }
 
 # Free tier limits (calls per day)
