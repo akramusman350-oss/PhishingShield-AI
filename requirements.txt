@@ -1,0 +1,13 @@
+flask>=3.0
+flask-cors
+scikit-learn>=1.3
+xgboost>=2.0
+tensorflow>=2.15
+joblib
+python-whois
+requests
+numpy
+pandas
+cachetools
+python-dotenv
+ipwhois
